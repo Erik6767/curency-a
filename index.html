@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конвертер валют</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="image.png">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Конвертер валют</h1>
+      <p class="subtitle">Актуальные курсы в реальном времени</p>
+    </header>
+
+    <!-- Блок 1: Основная конвертация -->
+    <section class="card">
+      <div class="input-group">
+        <label for="amount">Сумма</label>
+        <input type="number" id="amount" value="100" min="0" step="any" placeholder="Введите сумму" />
+      </div>
+
+      <div class="currency-row">
+        <div class="input-group">
+          <div class="label-row">
+            <label for="from">Из валюты</label>
+            <button type="button" class="fav-btn" id="favFromBtn" title="В избранное">☆</button>
+          </div>
+          <select id="from">
+            <option value="USD" selected>USD — Доллар США</option>
+            <option value="EUR">EUR — Евро</option>
+            <option value="KGS">KGS — Кыргызский сом</option>
+            <option value="RUB">RUB — Российский рубль</option>
+            <option value="KZT">KZT — Казахстанский тенге</option>
+            <option value="GBP">GBP — Фунт стерлингов</option>
+            <option value="CNY">CNY — Китайский юань</option>
+            <option value="TRY">TRY — Турецкая лира</option>
+          </select>
+        </div>
+
+        <button type="button" id="swapBtn" class="swap-btn" title="Поменять валюты местами">⇄</button>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label for="to">В валюту</label>
+            <button type="button" class="fav-btn" id="favToBtn" title="В избранное">☆</button>
+          </div>
+          <select id="to">
+            <option value="USD">USD — Доллар США</option>
+            <option value="EUR">EUR — Евро</option>
+            <option value="KGS" selected>KGS — Кыргызский сом</option>
+            <option value="RUB">RUB — Российский рубль</option>
+            <option value="KZT">KZT — Казахстанский тенге</option>
+            <option value="GBP">GBP — Фунт стерлингов</option>
+            <option value="CNY">CNY — Китайский юань</option>
+            <option value="TRY">TRY — Турецкая лира</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Избранные валюты -->
+      <div class="favorites-box">
+        <span class="small-title">Избранное (нажмите, чтобы выбрать):</span>
+        <div id="favoritesList" class="chips"></div>
+      </div>
+
+      <button type="button" id="convert" class="primary-btn">Конвертировать</button>
+
+      <div class="result-box">
+        <p id="result">Нажмите «Конвертировать»</p>
+        <span id="rateInfo" class="rate-info"></span>
+      </div>
+    </section>
+
+    <!-- Блок 5: Сравнение валют -->
+    <section class="card">
+      <h2>Сравнение валют</h2>
+      <p class="section-desc">Одновременный перевод введённой суммы в популярные валюты</p>
+      <div id="compareGrid" class="compare-grid"></div>
+    </section>
+
+    <!-- Блок 6: График курса -->
+    <section class="card">
+      <div class="chart-header">
+        <div>
+          <h2>График курса</h2>
+          <p id="chartTitle" class="section-desc">Динамика пары</p>
+        </div>
+        <div class="period-tabs">
+          <button type="button" class="tab-btn active" data-days="7">7 дней</button>
+          <button type="button" class="tab-btn" data-days="30">30 дней</button>
+        </div>
+      </div>
+      <canvas id="rateChart" width="600" height="220"></canvas>
+      <p id="chartNote" class="section-desc"></p>
+    </section>
+
+    <!-- Блок 3: История конвертаций -->
+    <section class="card">
+      <div class="history-header">
+        <h2>История конвертаций</h2>
+        <button type="button" id="clearHistoryBtn" class="text-btn">Очистить всё</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
